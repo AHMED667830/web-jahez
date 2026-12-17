@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- CSP احتياطية؛ النسخة الكاملة (مع frame-ancestors) في ملف _headers -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>جاهز | أكلك جاهز من مطعمك المفضّل</title>
+  <meta name="description" content="اطلب من مطاعمك المفضلة، حدّد وقت التوصيل، وتابع طلبك لين يوصل. حمّل تطبيق جاهز الحين.">
+  <meta name="theme-color" content="#E11A2C">
+  <link rel="canonical" href="https://www.jahez.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:title" content="جاهز | أكلك جاهز مع جاهز">
+  <meta property="og:description" content="الخدمة الأسهل والأسرع للوصول للمطعم اللي تحبه.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <script src="assets/js/main.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <!-- أيقونات الأكل (Outline) — تُستخدم بـ <use> -->
+  <svg class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="i-pizza" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14c15-6 33-6 48 0L32 58Z"/><path d="M12 22c13-5 27-5 40 0"/><circle cx="26" cy="30" r="3.5"/><circle cx="37" cy="36" r="3"/><circle cx="31" cy="45" r="2.5"/></g></symbol>
+    <symbol id="i-burger" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 28c0-11 10-18 22-18s22 7 22 18Z"/><path d="M8 35c4 3 8-3 12 0s8-3 12 0 8-3 12 0 8-3 12 0"/><rect x="9" y="41" width="46" height="6" rx="3"/><path d="M11 50h42c0 5-4 7-8 7H19c-4 0-8-2-8-7Z"/><path d="M24 18h.01M32 15h.01M40 18h.01"/></g></symbol>
+    <symbol id="i-donut" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="8"/><path d="M14 27c4-2 6 2 10 0M40 18c2 3 5 2 7 4M42 42l3 3M20 42l-2 3M33 14v3"/></g></symbol>
+    <symbol id="i-icecream" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 30a12 12 0 1 1 24 0"/><path d="M17 30h30l-15 28Z"/><path d="M23 38l12 8M29 34l12 8"/><path d="M30 9c0-3 4-3 4 0"/></g></symbol>
+    <symbol id="i-lollipop" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="24" r="16"/><path d="M32 24c0-4 6-4 6 0 0 7-12 7-12 0 0-10 18-10 18 0"/><path d="M32 40v18"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="i-tap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></g></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></g></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h3"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M4.2 2.4c-.2.3-.4.7-.4 1.2v16.8c0 .5.1.9.4 1.2l9.3-9.6Zm10.6 8.3L6.3 2 17 8.1Zm0 2.6L6.3 22 17 15.9Zm3.4-4.5L20.6 10c.9.5.9 1.6 0 2.1l-2.4 1.4-2.7-2.7Z"/></symbol>
+    <symbol id="i-gallery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7Z"/><path d="M9 8a3 3 0 0 1 6 0"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  </svg>
+
+  <!-- ================= Header ================= -->
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="جاهز — الرئيسية">
+        <img class="logo logo-white" src="assets/img/logo/jahez-white.png" width="104" height="26" alt="">
+        <img class="logo logo-red" src="assets/img/logo/jahez.png" width="104" height="26" alt="">
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="القائمة الرئيسية" data-nav>
+        <ul>
+          <li><a href="#how">كيف تطلب</a></li>
+          <li><a href="#features">المميزات</a></li>
+          <li><a href="#join">انضم لنا</a></li>
+          <li><a href="#faq">الأسئلة</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="lang-link" href="/en/" lang="en" hreflang="en">EN</a>
+        <a class="btn btn-primary btn-sm hide-sm" href="#download">حمّل التطبيق</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-nav-toggle>
+          <span class="sr-only">فتح القائمة</span>
+          <span class="bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= Hero ================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-doodles" aria-hidden="true">
+        <svg class="doodle doodle-1"><use href="#i-pizza"/></svg>
+        <svg class="doodle doodle-2"><use href="#i-burger"/></svg>
+        <svg class="doodle doodle-3"><use href="#i-donut"/></svg>
+        <svg class="doodle doodle-4"><use href="#i-icecream"/></svg>
+        <svg class="doodle doodle-5"><use href="#i-lollipop"/></svg>
+        <svg class="doodle doodle-6"><use href="#i-pizza"/></svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-pill reveal"><span class="dot" aria-hidden="true"></span> متوفر في السعودية والبحرين والكويت</p>
+          <h1 id="hero-title" class="reveal d1">أكلك <span class="hl">جاهز</span><br>مع جاهز</h1>
+          <p class="hero-sub reveal d2">الخدمة الأسهل والأسرع للوصول للمطعم اللي تحبه. اطلب، حدّد وقت التوصيل، وتابع طلبك لين يوصل باب بيتك.</p>
+
+          <div class="store-row reveal d3" data-stores>
+            <a class="store-btn" data-store="ios" href="#download" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="#i-apple"/></svg>
+              <span><small>حمّله من</small>App Store</span>
+            </a>
+            <a class="store-btn" data-store="android" href="#download" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="#i-play"/></svg>
+              <span><small>احصل عليه من</small>Google Play</span>
+            </a>
+            <a class="store-btn" data-store="huawei" href="#download" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="#i-gallery"/></svg>
+              <span><small>اكتشفه في</small>AppGallery</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- موكاب جوال مبني بـ CSS (بدون صور) -->
+        <div class="hero-phone reveal d2" aria-hidden="true">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="ph-top">
+                <span class="ph-loc"><svg><use href="#i-pin"/></svg> التوصيل إلى: البيت</span>
+                <img class="ph-logo" src="assets/img/logo/jahez.png" width="56" height="14" alt="">
+              </div>
+              <div class="ph-search">وش نفسك تاكل اليوم؟</div>
+              <div class="ph-chips">
+                <span class="is-on">الكل</span><span>برجر</span><span>بيتزا</span><span>حلا</span>
+              </div>
+              <div class="ph-banner">
+                <strong>عروض اليوم</strong>
+                <span>من مطاعمك المفضّلة</span>
+                <svg><use href="#i-burger"/></svg>
+              </div>
+              <div class="ph-card">
+                <span class="ph-thumb t1"><svg><use href="#i-pizza"/></svg></span>
+                <span class="ph-lines"><b></b><i></i></span>
+                <span class="ph-time">٢٥ د</span>
+              </div>
+              <div class="ph-card">
+                <span class="ph-thumb t2"><svg><use href="#i-donut"/></svg></span>
+                <span class="ph-lines"><b></b><i></i></span>
+                <span class="ph-time">١٨ د</span>
+              </div>
+              <div class="ph-card">
+                <span class="ph-thumb t3"><svg><use href="#i-icecream"/></svg></span>
+                <span class="ph-lines"><b></b><i></i></span>
+                <span class="ph-time">٣٠ د</span>
+              </div>
+            </div>
+          </div>
+          <div class="float-card fc-1"><svg><use href="#i-clock"/></svg><span><b>طلبك في الطريق</b><small>يوصل خلال ١٢ دقيقة</small></span></div>
+          <div class="float-card fc-2"><span class="emoji-dot"></span><span><b>تم استلام الطلب</b><small>المطعم يجهّز أكلك</small></span></div>
+        </div>
+      </div>
+
+      <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64c160 40 320 56 480 40S800 24 960 32s320 48 480 40v48H0Z" fill="currentColor"/></svg>
+    </section>
+
+    <!-- ================= How it works ================= -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal">٣ خطوات بس</span>
+          <h2 id="how-title" class="reveal d1">من الجوع إلى أول لقمة</h2>
+          <p class="reveal d2">ما يحتاج تفكّر كثير. افتح التطبيق، واختار، والباقي علينا.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">١</span>
+            <span class="step-icon"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <h3>اختار المطعم</h3>
+            <p>ابحث عن المطاعم القريبة منك أو تصفّح حسب نوع الأكل اللي تشتهيه.</p>
+          </li>
+          <li class="step reveal d1">
+            <span class="step-num">٢</span>
+            <span class="step-icon"><svg aria-hidden="true"><use href="#i-tap"/></svg></span>
+            <h3>اطلب بطريقتك</h3>
+            <p>أضف طلبك، واختار طريقة الدفع اللي تناسبك، وحدّد وقت التوصيل.</p>
+          </li>
+          <li class="step reveal d2">
+            <span class="step-num">٣</span>
+            <span class="step-icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <h3>تابعه لين يوصل</h3>
+            <p>شوف حالة طلبك ومكان السائق لحظة بلحظة، ووقت الوصول المتوقع.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Features ================= -->
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal">ليه جاهز؟</span>
+          <h2 id="features-title" class="reveal d1">أبرز مميزات تطبيق جاهز</h2>
+          <p class="reveal d2">نهتم بتجربتك من أول ضغطة: تنوّع المطاعم، سرعة التوصيل، وخيارات دفع تريّحك.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card fc-red reveal">
+            <span class="feature-icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <h3>حدّد وقت التوصيل</h3>
+            <p>الأكل يجهز بعد ثلاث ساعات؟ مو مشكلة. اختار الوقت اللي يناسبك ويوصلك على الموعد.</p>
+          </article>
+          <article class="feature-card fc-orange reveal d1">
+            <span class="feature-icon"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <h3>تتبّع حالة الطلب</h3>
+            <p>تابع السائق على الخريطة واعرف حالة طلبك ووقت وصوله بالضبط.</p>
+          </article>
+          <article class="feature-card fc-yellow reveal d2">
+            <span class="feature-icon"><svg aria-hidden="true"><use href="#i-tap"/></svg></span>
+            <h3>سهولة الاستخدام</h3>
+            <p>بحث سريع عن المطاعم القريبة، وطلب بخطوات قليلة، وتوصيل أسرع.</p>
+          </article>
+          <article class="feature-card fc-cream reveal d3">
+            <span class="feature-icon"><svg aria-hidden="true"><use href="#i-card"/></svg></span>
+            <h3>ادفع بطريقتك</h3>
+            <p>خيارات دفع متعددة تناسبك، ورصيدك في جاهز ينخصم تلقائيًا من طلبك.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Join (tabs) ================= -->
+    <section class="section join" id="join" aria-labelledby="join-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal">انضم لعائلة جاهز</span>
+          <h2 id="join-title" class="reveal d1">كبّر شغلك معنا</h2>
+          <p class="reveal d2">اختار اللي يناسبك وابدأ التسجيل في دقايق.</p>
+        </div>
+
+        <div class="tabs reveal" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="طرق الانضمام">
+            <button class="tab" role="tab" id="tab-rest" aria-controls="panel-rest" aria-selected="true" data-tab="rest">مطعم</button>
+            <button class="tab" role="tab" id="tab-driver" aria-controls="panel-driver" aria-selected="false" tabindex="-1" data-tab="driver">سائق</button>
+            <button class="tab" role="tab" id="tab-cook" aria-controls="panel-cook" aria-selected="false" tabindex="-1" data-tab="cook">طبخ بيوت</button>
+            <span class="tab-indicator" aria-hidden="true"></span>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-rest" aria-labelledby="tab-rest" tabindex="0">
+            <div class="panel-copy">
+              <h3>سجّل مطعمك ووصّل لعملاء أكثر</h3>
+              <ul class="check-list">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> وصول لعملاء جدد في مدينتك</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> لوحة تحكم لإدارة الطلبات والقائمة</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> أسطول توصيل جاهز بدون ما تشيل همّه</li>
+              </ul>
+              <a class="btn btn-primary" href="#" data-link="joinRestaurant" rel="noopener noreferrer">سجّل مطعمك</a>
+            </div>
+            <div class="panel-art pa-red" aria-hidden="true"><svg><use href="#i-burger"/></svg></div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-driver" aria-labelledby="tab-driver" tabindex="0" hidden>
+            <div class="panel-copy">
+              <h3>كن سائق مع جاهز واكسب بمرونة</h3>
+              <ul class="check-list">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> اشتغل بالوقت اللي يناسبك</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> دخل إضافي مع كل توصيلة</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> تطبيق سائق واضح وسهل</li>
+              </ul>
+              <a class="btn btn-primary" href="#" data-link="joinDriver" rel="noopener noreferrer">سجّل كسائق</a>
+            </div>
+            <div class="panel-art pa-orange" aria-hidden="true"><svg><use href="#i-pin"/></svg></div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-cook" aria-labelledby="tab-cook" tabindex="0" hidden>
+            <div class="panel-copy">
+              <h3>اطبخي في بيتك واستقبلي الطلبات</h3>
+              <ul class="check-list">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> اعرضي أطباقك لعملاء جدد</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> احنا نوصّل وأنتِ تطبخين</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> ابدئي من مطبخك بدون محل ولا تكاليف تشغيل</li>
+              </ul>
+              <a class="btn btn-primary" href="#" data-link="joinHomeCook" rel="noopener noreferrer">ابدئي الحين</a>
+            </div>
+            <div class="panel-art pa-yellow" aria-hidden="true"><svg><use href="#i-home"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-head">
+          <span class="eyebrow reveal">عندك سؤال؟</span>
+          <h2 id="faq-title" class="reveal d1">الأسئلة الشائعة</h2>
+          <p class="reveal d2">ما لقيت جوابك؟ كلّمنا على <a class="link" href="tel:8001241220">8001241220</a></p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>كيف أدفع بـ Apple Pay؟</summary>
+            <p>عند إتمام الطلب اختار Apple Pay من طرق الدفع، وأكّد الدفع ببصمة الوجه أو الإصبع.</p>
+          </details>
+          <details class="faq-item reveal d1">
+            <summary>كيف أحذف بطاقتي الائتمانية؟</summary>
+            <p>من «حسابي» ادخل «طرق الدفع»، واسحب البطاقة أو اضغط حذف.</p>
+          </details>
+          <details class="faq-item reveal d2">
+            <summary>نسيت الرقم السري، وش أسوي؟</summary>
+            <p>من شاشة الدخول اضغط «نسيت الرقم السري» وبيوصلك رمز تحقق على جوالك.</p>
+          </details>
+          <details class="faq-item reveal d3">
+            <summary>كيف أستخدم رصيدي في جاهز؟</summary>
+            <p>رصيدك يُخصم تلقائيًا من قيمة الطلب، وتقدر توقف استخدامه من صفحة الدفع.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Download CTA ================= -->
+    <section class="cta" id="download" aria-labelledby="cta-title">
+      <div class="container cta-box reveal">
+        <svg class="cta-doodle cd-1" aria-hidden="true"><use href="#i-pizza"/></svg>
+        <svg class="cta-doodle cd-2" aria-hidden="true"><use href="#i-burger"/></svg>
+        <h2 id="cta-title">جوعان؟ أكلك جاهز.</h2>
+        <p>حمّل التطبيق واطلب من مطعمك المفضّل خلال دقايق.</p>
+        <div class="store-row center" data-stores>
+          <a class="store-btn light" data-store="ios" href="#" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>حمّله من</small>App Store</span></a>
+          <a class="store-btn light" data-store="android" href="#" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>احصل عليه من</small>Google Play</span></a>
+          <a class="store-btn light" data-store="huawei" href="#" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-gallery"/></svg><span><small>اكتشفه في</small>AppGallery</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/img/logo/jahez-white.png" width="120" height="30" alt="جاهز">
+        <p>منصة سعودية متخصصة في توصيل طلبات المطاعم أونلاين.</p>
+      </div>
+      <nav aria-label="روابط الموقع">
+        <h3>جاهز</h3>
+        <ul>
+          <li><a href="#features">المميزات</a></li>
+          <li><a href="#join">انضم لنا</a></li>
+          <li><a href="https://jahezgroup.com/" rel="noopener noreferrer">مجموعة جاهز</a></li>
+          <li><a href="#" data-link="careers" rel="noopener noreferrer">الوظائف</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="المساعدة">
+        <h3>المساعدة</h3>
+        <ul>
+          <li><a href="#faq">الأسئلة الشائعة</a></li>
+          <li><a href="/privacy">سياسة الخصوصية</a></li>
+          <li><a href="/terms">سياسة الاستخدام</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>تواصل معنا</h3>
+        <ul>
+          <li><a href="tel:8001241220" dir="ltr">800 124 1220</a></li>
+          <li><a href="mailto:info@jahez.net">info@jahez.net</a></li>
+          <li>المملكة العربية السعودية</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> جاهز. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <!-- زر تحميل ثابت للجوال: يظهر بعد ما يطلع الهيرو من الشاشة -->
+  <div class="sticky-cta" data-sticky-cta aria-hidden="true">
+    <span>أكلك جاهز بضغطة</span>
+    <a class="btn btn-primary btn-sm" href="#download" tabindex="-1" data-smart-store>حمّل التطبيق</a>
+  </div>
+</body>
+</html>
